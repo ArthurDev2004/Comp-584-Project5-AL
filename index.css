@@ -1,0 +1,13 @@
+html {
+    box-sizing: border-box; /*Makes it so that padding, content, and border are all within the width and height specified for an element*/
+}
+
+/*This makes all the rest of the elements in the document also use border box */
+*, *::before, *::after{
+    box-sizing: inherit; /*Will inherit from the parents, which the first parent will inherit from html element and so on*/
+}
+
+body{
+    margin: 0px; 
+    padding: 0px;
+}
