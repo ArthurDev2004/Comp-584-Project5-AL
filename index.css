@@ -11,3 +11,27 @@ body{
     margin: 0px; 
     padding: 0px;
 }
+
+svg{
+    position: fixed;
+    top: 20%;
+    left: 0%;
+}
+
+/*Will be used as a seperator for where the animated svg football is */
+.seperator{
+    height: 500px;
+    background-color: aqua;
+}
+
+.api-content{
+    text-align: center;
+}
+
+#content-header{
+    display: inline-block;
+    background-color: black;
+    padding: 20px;
+    border-radius: 20px;
+    color: red; 
+}

@@ -8,9 +8,10 @@
         <title>Animated Football API</title>
 
         <link rel="stylesheet" href="index.css">
+        <link rel="icon" href="american_football_svg.svg" type="image/svg+xml">
     </head>
     <body>
-        <svg width="20%" viewBox="0 0 680 400" role="img" xmlns="http://www.w3.org/2000/svg">
+        <svg width="20%" viewBox="0 0 680 400" role="img" xmlns="http://www.w3.org/2000/svg" class="football" transform="rotate(90)">
             <title style="fill:rgb(0, 0, 0);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto">American football</title>
             <desc style="fill:rgb(0, 0, 0);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto">A classic brown American football with white laces and seam lines, suitable for web animation.</desc>
 
@@ -42,5 +43,23 @@
                 <path d="M0,-140 C120,-140 240,-60 240,0 C240,60 120,140 0,140 C-120,140 -240,60 -240,0 C-240,-60 -120,-140 0,-140 Z" fill="none" stroke="#5C2D0A" stroke-width="3" style="fill:none;stroke:rgb(92, 45, 10);color:rgb(255, 255, 255);stroke-width:3px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
             </g>
         </svg>
+        <!--Will be used for the import statement in the JS module-->
+        <!-- <script type="importmap"> 
+            {
+                "imports" : {
+                    "motion" : "./node_modules/motion/dist/index.js"
+                }
+            }
+        </script> -->
+        <div class=seperator>
+
+        </div>
+        <div class="api-content">
+            <h1 id="content-header">Random Football Facts</h1>
+            <main> <!--Will be where the content from API goes-->
+
+            </main>
+        </div>
+        <script type="module" src="index.js" defer></script>
     </body>
 </html>
