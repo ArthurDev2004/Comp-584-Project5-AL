@@ -10,6 +10,7 @@ html {
 body{
     margin: 0px; 
     padding: 0px;
+    background-image: url('grassBackground.jpg');
 }
 
 svg{
@@ -21,7 +22,6 @@ svg{
 /*Will be used as a seperator for where the animated svg football is */
 .seperator{
     height: 500px;
-    background-color: aqua;
 }
 
 .api-content{
@@ -36,6 +36,77 @@ svg{
     color: red; 
 }
 
+.selection-form-section{
+    background-color: black;
+    display: block;
+    margin-left: 20vw; 
+    margin-right: 20vw;
+    margin-bottom: 5vw;
+    height: 10vh;
+
+}
+
+label{
+    display: block;
+}
+
 .team-drop-down{
     width: 200px;
+}
+
+.team-selection-form{
+    display: flex;
+    justify-content: space-between;
+    color: white; 
+    align-items: center;
+}
+
+.selection-drop-downs{
+    display: flex;
+    justify-content: space-around;
+}
+
+.team-matchup-content{
+  display: flex;
+  justify-content: space-evenly;
+  flex-wrap: wrap;
+  row-gap: 20px; /*Will add a gap between each row that is formed*/
+  background-color: black;
+  border-radius: 2rem;
+  margin-left: 5vw;
+  margin-right: 5vw;
+  margin-bottom: 5vw;
+  padding: 2vw;
+  min-height: 500px;
+}
+.matchup-card{
+    display: flex;
+    flex-direction: column;
+    color: white; 
+    background-color: grey;
+    flex-basis: 25vw;
+    border-radius: 20px;
+}
+
+.winning-team{
+    color: #f8a01a;
+}
+
+.team-and-score{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-left: 10%; 
+    margin-right: 10%;
+}
+
+.season-and-week{
+    display: flex;
+    justify-content: space-around;
+}
+
+.main-content{
+    display: flex;
+    flex-direction: column;
+    row-gap: 1vw;
 }

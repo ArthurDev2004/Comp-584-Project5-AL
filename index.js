@@ -51,7 +51,7 @@ async function populateTeamSelect(teamData){
         awayOption.value = team?.school; // will assign the name of the school as the value of the 
         awayOption.innerText = `${team?.school} (${team?.abbreviation})`; 
 
-        let homeOption = awayOption.cloneNode(true); // will create a deep clone of the option element which is being added to each of the dropdown selectors 
+        let homeOption = awayOption.cloneNode(true); // will create a deep clone (copy) of the option element which is being added to each of the dropdown selectors 
 
         awayTeam.append(awayOption); 
         homeTeam.append(homeOption);
@@ -61,7 +61,132 @@ async function populateTeamSelect(teamData){
 }
 
 
-populateTeamSelect(await getTeamsData())
+populateTeamSelect(await getTeamsData()); // will run whenever the js file is downloaded 
+
+// will handle the submit event on the form and will call the api and get the matchup data for the teams
+async function handleSubmit(event){
+
+    event.preventDefault(); // will prevent the default form submittion behavior 
+
+    const submitionForm = new FormData(event.target); // gets the data from the form that was submitted 
+
+    const submitionData = Object.fromEntries(submitionForm); // will convert the FormData object/map style behavior to an object 
+
+    const matchupData = await getTeamMatchupData(submitionData.awayTeam, submitionData.homeTeam); 
+
+    await createMatchupCard(matchupData); 
+
+}
+
+// will get the matchup data between the two teams and throw an error if not 
+async function getTeamMatchupData(awayTeam, homeTeam){
+
+    // will be variables sent in the query parameters of the API 
+    const startingYear = 2025;
+    const endingYear = 2026;
+
+    // headers for the api call 
+    const requestHeaders = {
+        method: "GET",
+        headers: {
+            "Authorization" : `Bearer ${API_KEY}`
+        }
+    }
+
+    // sets up all of the query parameters to be sent in the GET request 
+    let queryParameters = new URLSearchParams();
+    queryParameters.append('team1', awayTeam);
+    queryParameters.append('team2', homeTeam);
+    queryParameters.append('minYear', startingYear);
+    queryParameters.append('maxYear', endingYear); 
+
+
+    let response = await fetch(`${API_BASE_URL}teams/matchup?${queryParameters}`, requestHeaders)
+    let matchupData = await response.json(); 
+
+    return matchupData; 
+
+}
+
+// will create the matchup card showing the stuff from the matchup 
+async function createMatchupCard(matchupData){
+
+    // creates the actual card 
+    let matchupCard = document.createElement('div');
+    matchupCard.classList.add('matchup-card')
+
+    // add each of the neccesary content to the card 
+    let awayTeamName = document.createElement('h3');
+    awayTeamName.innerText = `${matchupData?.games[matchupData?.games.length-1]?.awayTeam}`; 
+
+    let homeTeamName = document.createElement('h3');
+    homeTeamName.innerText = `${matchupData?.games[matchupData?.games.length-1]?.homeTeam}`; 
+
+    let awayTeamScore = document.createElement('span');
+    awayTeamScore.innerText = `${matchupData?.games[matchupData?.games.length-1]?.awayScore}`;
+
+    let homeTeamScore = document.createElement('span');
+    homeTeamScore.innerText = `${matchupData?.games[matchupData?.games.length-1]?.homeScore}`;
+
+    // assign the winning team with the css class which will have some visual affects on it 
+    if (matchupData?.games[matchupData?.games.length-1]?.winner === matchupData?.games[matchupData?.games.length-1]?.homeTeam)
+        homeTeamScore.classList.add('winning-team'); 
+    else 
+        awayTeamScore.classList.add('winning-team'); 
+
+    let awayTeamAndScore = document.createElement('div');
+    awayTeamAndScore.classList.add('team-and-score');
+
+    let homeTeamAndScore = awayTeamAndScore.cloneNode(true); 
+
+    awayTeamAndScore.append(awayTeamName, awayTeamScore); 
+    homeTeamAndScore.append(homeTeamName, homeTeamScore); 
+
+    matchupCard.append(awayTeamAndScore);
+    matchupCard.append(homeTeamAndScore); 
+
+
+    let playingVenue = document.createElement('h4');
+    playingVenue.innerText = `${matchupData?.games[matchupData?.games.length-1]?.venue}`;
+
+    // add the playing venue to matchup card 
+    matchupCard.append(playingVenue); 
+
+    let matchupWeek = document.createElement('h4');
+    matchupWeek.innerText = `Week ${matchupData?.games[matchupData?.games.length-1]?.week}`;
+
+    let matchupSeason = document.createElement('h4');
+    matchupSeason.innerText = `${matchupData?.games[matchupData?.games.length-1]?.season}`; 
+
+    let seasonAndWeek = document.createElement('div');
+    seasonAndWeek.classList.add('season-and-week');
+
+    seasonAndWeek.append(matchupSeason, matchupWeek); 
+    
+    matchupCard.append(seasonAndWeek); 
+
+    let matchupDate = document.createElement('h5');
+
+    // convert date to a better format 
+    let date = new Date(matchupData?.games[matchupData?.games.length-1]?.date); // creates a new date object from the provided ISO string from the API 
+    let dateOptions = {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+    }
+
+    matchupDate.innerText = date.toLocaleDateString(undefined, dateOptions); // will use the locale of the machine running it and will use those options
+
+    matchupCard.append(matchupDate);
+
+    document.querySelector('.team-matchup-content').append(matchupCard); // adds it to the flexbox which will have all of the information from different team matchups 
+
+}
+
+
+// will be an event listener and handler for whenever the form is submitted with the away and home teams 
+document.addEventListener('submit', handleSubmit)
 
 
 
