@@ -31,9 +31,6 @@ async function getTeamsData(){
     let teamDataObject = await response.json(); // will wait for the aysnc fetching of the data to happen 
     // returns a list of objects which are team data 
 
-
-    debugger; 
-
     return teamDataObject; // async functions always return promises so need to be awaited when it is called 
 }
 
@@ -72,9 +69,19 @@ async function handleSubmit(event){
 
     const submitionData = Object.fromEntries(submitionForm); // will convert the FormData object/map style behavior to an object 
 
-    const matchupData = await getTeamMatchupData(submitionData.awayTeam, submitionData.homeTeam); 
+    // do some validation to see if valid input selections were made or if invalid input selections were made 
+    try{
+        if (submitionData.awayTeam === "" || submitionData.homeTeam === "")
+                throw new Error("Need to select a team(s)!"); 
 
-    await createMatchupCard(matchupData); 
+        const matchupData = await getTeamMatchupData(submitionData.awayTeam, submitionData.homeTeam); 
+
+        await createMatchupCard(matchupData);
+    }
+    catch(error){
+        console.log(error.message); 
+    }
+   
 
 }
 
@@ -103,6 +110,10 @@ async function getTeamMatchupData(awayTeam, homeTeam){
 
     let response = await fetch(`${API_BASE_URL}teams/matchup?${queryParameters}`, requestHeaders)
     let matchupData = await response.json(); 
+
+    // check to see if there are any games in the last year (validation)
+    if (matchupData?.games?.length === 0)
+        throw new Error(`No matchup between ${awayTeam} and ${homeTeam} in ${startingYear} - ${endingYear}.`); 
 
     return matchupData; 
 

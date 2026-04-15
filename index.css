@@ -33,7 +33,21 @@ svg{
     background-color: black;
     padding: 20px;
     border-radius: 20px;
-    color: red; 
+   color: #f8a01a;
+    text-shadow:
+    /* thick outline (8 directions) */
+    -4px -4px 0 #000,
+    4px -4px 0 #000,
+    -4px  4px 0 #000,
+    4px  4px 0 #000,
+    0px -4px 0 #000,
+    0px  4px 0 #000,
+    -4px  0px 0 #000,
+    4px  0px 0 #000,
+    /* 3D depth (3 steps) */
+    1px 1px 0 #c47a00,
+    2px 2px 0 #c47a00,
+    3px 3px 0 #8a5500;
 }
 
 .selection-form-section{
@@ -43,7 +57,6 @@ svg{
     margin-right: 20vw;
     margin-bottom: 5vw;
     height: 10vh;
-
 }
 
 label{
@@ -59,6 +72,7 @@ label{
     justify-content: space-between;
     color: white; 
     align-items: center;
+    margin: 10%;
 }
 
 .selection-drop-downs{
@@ -83,9 +97,11 @@ label{
     display: flex;
     flex-direction: column;
     color: white; 
-    background-color: grey;
+    background-color: black;
     flex-basis: 25vw;
     border-radius: 20px;
+    box-shadow:  0 4px 8px 0 rgba(248, 160, 26, 0.4), 
+  0 6px 20px 0 rgba(248, 160, 26, 0.35);
 }
 
 .winning-team{
@@ -109,4 +125,27 @@ label{
     display: flex;
     flex-direction: column;
     row-gap: 1vw;
+}
+
+
+#matchup-submit{
+    background-color: black;
+    border: none;
+    border-radius: 10px;
+    padding: 1rem;
+    box-shadow:
+    0 4px 8px 0 rgba(248, 160, 26, 0.4),
+    0 6px 20px 0 rgba(248, 160, 26, 0.35);
+    color: white; 
+}
+
+#matchup-submit:hover{
+    background-color: #f8a01a;
+    border: none;
+    border-radius: 10px;
+    padding: 1rem;
+    box-shadow:
+    0 4px 8px 0 rgba(248, 160, 26, 0.4),
+    0 6px 20px 0 rgba(248, 160, 26, 0.35);
+    color: black; 
 }
