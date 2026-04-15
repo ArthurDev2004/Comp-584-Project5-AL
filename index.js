@@ -1,5 +1,5 @@
 // this will be the module which will import the Motion animate library 
-import {animate, press} from "https://cdn.jsdelivr.net/npm/motion@latest/+esm" // a CDN which the import can work on
+import {animate, press, hover} from "https://cdn.jsdelivr.net/npm/motion@latest/+esm" // a CDN which the import can work on
 
 // animate(".football", {x: [0,500,1000], y:[0, 500, 0], rotate: 360}, {duration: 3,times: [0,0.5,1], rotate: {duration: 1, repeat: 5, repeatType: "mirror"}})
 
@@ -47,6 +47,7 @@ async function populateTeamSelect(teamData){
         let awayOption = document.createElement('option'); 
         awayOption.value = team?.school; // will assign the name of the school as the value of the 
         awayOption.innerText = `${team?.school} (${team?.abbreviation})`; 
+        awayOption.dataset.logo = team?.logos[0]; // will save the url to their logo in a data attribute (kind of like state) so it can be used later
 
         let homeOption = awayOption.cloneNode(true); // will create a deep clone (copy) of the option element which is being added to each of the dropdown selectors 
 
@@ -79,10 +80,25 @@ async function handleSubmit(event){
         await createMatchupCard(matchupData);
     }
     catch(error){
-        console.log(error.message); 
+        // will display the error message 
+        let errorMessageSection = document.querySelector('.error-message-background');
+        errorMessageSection.firstChild.nodeValue = error.message;
+
+        errorMessageSection.style.display = "block"; // will show the message
+
+        setTimeout(hideErrorMessage, 5000); // will run after 10 seconds to get rid of the error message
+
     }
    
 
+}
+
+// will get rid of the displaying error 
+async function hideErrorMessage(){
+    let errorMessageSection = document.querySelector('.error-message-background');
+
+
+    errorMessageSection.style.display = "none"; // will show the message
 }
 
 // will get the matchup data between the two teams and throw an error if not 
@@ -157,7 +173,7 @@ async function createMatchupCard(matchupData){
     matchupCard.append(homeTeamAndScore); 
 
 
-    let playingVenue = document.createElement('h4');
+    let playingVenue = document.createElement('h2');
     playingVenue.innerText = `${matchupData?.games[matchupData?.games.length-1]?.venue}`;
 
     // add the playing venue to matchup card 
@@ -196,8 +212,30 @@ async function createMatchupCard(matchupData){
 }
 
 
-// will be an event listener and handler for whenever the form is submitted with the away and home teams 
-document.addEventListener('submit', handleSubmit)
+// will clear out the DOM of the matchup cards which are present currently 
+async function clearMatchupCards(event){
 
+    let teamMatchupContent = document.querySelector('.team-matchup-content');
+
+    teamMatchupContent.replaceChildren(); // will get rid of all of the children in the DOM which are the matchup cards 
+
+}
+
+
+// will be an event listener and handler for whenever the form is submitted with the away and home teams 
+document.querySelector('.team-selection-form').addEventListener('submit', handleSubmit)
+
+document.querySelector('#clear-button').addEventListener('click', clearMatchupCards)
+
+
+// will add a hover animation to the cancel button
+hover(document.querySelector('#clear-button'), (element)=>{
+    const rotationAnimation = animate(element, {rotate: 360, scale: 2.0}, {ease: ["easeInOut"], duration: 1}); // inital animation on hover
+
+    // returns on the hover ending event and will call the function that is returned 
+    return () => {
+        animate(element, {rotate: 0, scale: 1.0}); // should scale the element (clear button) back to its standard scale and set rotate value to 0 so it can be rotated again
+    }
+})
 
 

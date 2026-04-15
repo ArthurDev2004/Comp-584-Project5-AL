@@ -73,9 +73,15 @@
                                 </select>
                             </div>
                         </div>
-                        <button type="submit" id="matchup-submit">Latest Matchup</button>
+                        <div class="buttons">
+                            <button type="button" id="clear-button">Clear Matchups</button> <!--Regular button inside the form will not submit the form-->
+                            <button type="submit" id="matchup-submit">Latest Matchup</button> <!--Submit button will submit the button to the form-->
+                        </div>
                     </form>
                 </div>
+                <div class="error-message-background" style="display: none">
+                    <h1 class="error-message"></h1>
+                </div><!--Will stay hidden until an error happens and it needs to be displayed-->
                 <div class="team-matchup-content"> <!--Will be where the actual content from the api will go-->
 
                 </div>

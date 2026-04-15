@@ -50,15 +50,6 @@ svg{
     3px 3px 0 #8a5500;
 }
 
-.selection-form-section{
-    background-color: black;
-    display: block;
-    margin-left: 20vw; 
-    margin-right: 20vw;
-    margin-bottom: 5vw;
-    height: 10vh;
-}
-
 label{
     display: block;
 }
@@ -68,16 +59,25 @@ label{
 }
 
 .team-selection-form{
+    background-color: black;
     display: flex;
     justify-content: space-between;
     color: white; 
     align-items: center;
     margin: 10%;
+    margin-left: 5vw;
+    margin-right: 5vw;
+    height: 10vh;
+    padding: 3vh;
+    border-radius: 20px;
+    margin-bottom: 5vh;
+    margin-top: 5vh;
 }
 
 .selection-drop-downs{
     display: flex;
-    justify-content: space-around;
+    justify-content: space-evenly;
+    column-gap: 6vw; /*Will put a gap between each of the flexbox items*/
 }
 
 .team-matchup-content{
@@ -95,6 +95,7 @@ label{
 }
 .matchup-card{
     display: flex;
+    justify-content: center;
     flex-direction: column;
     color: white; 
     background-color: black;
@@ -148,4 +149,39 @@ label{
     0 4px 8px 0 rgba(248, 160, 26, 0.4),
     0 6px 20px 0 rgba(248, 160, 26, 0.35);
     color: black; 
+}
+
+.buttons{
+    display: flex;
+    flex-direction: row;
+    column-gap: 4vw;
+}
+
+#clear-button{
+    background-color: red;
+    border: none;
+    border-radius: 10px;
+    padding: 1rem;
+    box-shadow:
+    0 4px 8px 0 rgba(248, 26, 41, 0.421),
+    0 6px 20px 0 rgba(248, 26, 26, 0.35);
+    color: white; 
+}
+
+.logo{
+    width:auto;
+    height: auto;
+    border: 50%; /*Should make it a circle*/
+}
+
+/*Represents the error message that can happen whenever*/
+.error-message-background{
+    background-color: red;
+      border-radius: 2rem;
+    margin-left: 5vw;
+     margin-right: 5vw;
+    border-color: black;
+    border-style: solid; 
+    height: 10vh;
+    margin-bottom: 5vh;
 }
