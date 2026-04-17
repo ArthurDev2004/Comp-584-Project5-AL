@@ -1,16 +1,41 @@
 // this will be the module which will import the Motion animate library 
 import {animate, press, hover} from "https://cdn.jsdelivr.net/npm/motion@latest/+esm" // a CDN which the import can work on
 
-// animate(".football", {x: [0,500,1000], y:[0, 500, 0], rotate: 360}, {duration: 3,times: [0,0.5,1], rotate: {duration: 1, repeat: 5, repeatType: "mirror"}})
-
-// will trigger the animation whenever the svg football is pressed 
+// will trigger the animation whenever the svg football is pressed (animations are async and promise compatible)
 press(".football", async (element) =>{
-    const animation = animate(".football", {x: [0,"37.5vw","75vw"], y:[0, -150, 0], rotate: 360}, {duration: 5,times: [0,0.5,1], rotate: {duration: 2, repeat: 2, repeatType: "loop", easing: "linear"}}); // since the animation runs asynchronously and will have the other code precede it, await till its done 
+    const animation = await animate(".football", {x: [0,"37.5vw","75vw"], y:[0, -150, 0], rotate: 360}, {duration: 5,times: [0,0.5,1], rotate: {duration: 2, repeat: 2, repeatType: "loop", easing: "linear"}}); // since the animation runs asynchronously and will have the other code precede it, await till its done 
+    
+    // gets the two currently selected teams in the dropdown menus 
+    let awayTeam = document.querySelector('#away-team').value; 
+    let homeTeam = document.querySelector('#home-team').value; 
 
+    // will create the matchup card between the two teams 
+    try {
 
-    return async (endEvent) =>{
+        if (awayTeam === "" || homeTeam === ""){
+            throw new Error("Need to select a team(s)!"); 
+        }
+
+        const matchupData = await getTeamMatchupData(awayTeam, homeTeam); 
+
+        await createMatchupCard(matchupData);
+
     }
-})
+    catch(error){
+        // will display the error message 
+        let errorMessageSection = document.querySelector('.error-message-background');
+        errorMessageSection.firstElementChild.textContent = error.message; // used firstElementChild because it returns the first element node and not the text node (can also get text node and comment nodes)
+
+        errorMessageSection.style.display = "flex"; // will show the message
+
+        setTimeout(hideErrorMessage, 5000); // will run after 10 seconds to get rid of the error message
+    }
+
+
+    // awaits the first animation, then this animation will undo the animation so the football is returned to the same starting positon, and resets the values so it can redo the animation over and over again
+    animate(".football", {x: ["75vw","37.5vw",0], y:[0, -150,0], rotate: 0}, {duration: 0}); 
+
+}); 
 
 const API_BASE_URL = "https://api.collegefootballdata.com/"; 
 const API_KEY = "Raxli3U644Jqblrs8w1XKmMz9ZISCWNcvRAxKvb5D93T49ICa7HnMcMCdSrtbsNd"; 
@@ -82,9 +107,9 @@ async function handleSubmit(event){
     catch(error){
         // will display the error message 
         let errorMessageSection = document.querySelector('.error-message-background');
-        errorMessageSection.firstChild.nodeValue = error.message;
+        errorMessageSection.firstElementChild.textContent = error.message; // used firstElementChild because it returns the first element node and not the text node (can also get text node and comment nodes)
 
-        errorMessageSection.style.display = "block"; // will show the message
+        errorMessageSection.style.display = "flex"; // will show the message
 
         setTimeout(hideErrorMessage, 5000); // will run after 10 seconds to get rid of the error message
 
@@ -209,8 +234,9 @@ async function createMatchupCard(matchupData){
 
     document.querySelector('.team-matchup-content').append(matchupCard); // adds it to the flexbox which will have all of the information from different team matchups 
 
-}
+    // reset the dropdown select to its default starting values
 
+}
 
 // will clear out the DOM of the matchup cards which are present currently 
 async function clearMatchupCards(event){
