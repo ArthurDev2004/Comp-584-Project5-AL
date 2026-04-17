@@ -3,13 +3,13 @@ import {animate, press, hover} from "https://cdn.jsdelivr.net/npm/motion@latest/
 
 // will trigger the animation whenever the svg football is pressed (animations are async and promise compatible)
 press(".football", async (element) =>{
-    const animation = await animate(".football", {x: [0,"37.5vw","75vw"], y:[0, -150, 0], rotate: 360}, {duration: 5,times: [0,0.5,1], rotate: {duration: 2, repeat: 2, repeatType: "loop", easing: "linear"}}); // since the animation runs asynchronously and will have the other code precede it, await till its done 
+    const animation =  await animate(".football", {x: [0,"75vw"], y:[0, -250, 0], rotate: 360}, {duration: 5,times: [0,0.5,1]}); // since the animation runs asynchronously and will have the other code precede it, await till its done 
     
     // gets the two currently selected teams in the dropdown menus 
     let awayTeam = document.querySelector('#away-team').value; 
     let homeTeam = document.querySelector('#home-team').value; 
 
-    // will create the matchup card between the two teams 
+    // will create the matchup card between the two teams (after the animation happens for the football)
     try {
 
         if (awayTeam === "" || homeTeam === ""){
@@ -33,7 +33,7 @@ press(".football", async (element) =>{
 
 
     // awaits the first animation, then this animation will undo the animation so the football is returned to the same starting positon, and resets the values so it can redo the animation over and over again
-    animate(".football", {x: ["75vw","37.5vw",0], y:[0, -150,0], rotate: 0}, {duration: 0}); 
+    animate(".football", {x: ["75vw",0], y:[0, -150,0], rotate: 90}, {duration: 0}); 
 
 }); 
 
